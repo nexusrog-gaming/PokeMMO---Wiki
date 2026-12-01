@@ -590819,6 +590819,11 @@ const pokedexDaten = {
         "type": "EI"
       },
       {
+        "id": 262,
+        "name": "Memento-Mori",
+        "type": "EI"
+      },
+      {
         "id": 320,
         "name": "Grasflöte",
         "type": "EI"
