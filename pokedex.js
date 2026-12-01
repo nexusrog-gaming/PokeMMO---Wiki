@@ -697031,14 +697031,14 @@ const pokedexDaten = {
         "type": "EI"
       },
       {
-        "id": 111,
-        "name": "Einigler",
-        "type": "Attacken-Lehrer"
-      },
-      {
         "id": 323,
         "name": "Fontränen",
         "type": "EI"
+      },
+      {
+        "id": 111,
+        "name": "Einigler",
+        "type": "Attacken-Lehrer"
       },
       {
         "id": 335,
