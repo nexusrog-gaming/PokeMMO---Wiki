@@ -1,0 +1,30 @@
+<!doctype html><meta charset=utf-8><div id=content></div><script>
+window.addEventListener('error',e=>document.body.insertAdjacentHTML('beforeend','<pre>ERR '+e.message+' '+e.filename+':'+e.lineno+'</pre>'));
+</script>
+pokedex.js
+modules/pokefundorte.js
+modules/pokeattacken.js
+modules/pokedex.js
+modules/itemdex.js
+modules/beerendex.js
+modules/schwarm-pokemon-daten.js
+modules/schwarm-pokemon.js
+modules/alpha-pokemon.js
+modules/pheno-pokemon.js
+modules/shiny-pokemon.js
+modules/regions.js
+modules/kanto.js
+modules/kanto-story.js
+modules/johto.js
+modules/hoenn.js
+modules/sinnoh.js
+modules/einall.js
+modules/geld-verdienen.js
+modules/boss-fights.js
+modules/arena-rerun.js
+modules/normale-raids.js
+modules/event-raids.js
+modules/pages.js
+modules/teambuilder.js
+modules/roaming-calendar.js
+js/app.js<script>document.body.insertAdjacentHTML('beforeend','<pre>Globals '+['GuideModules','WikiPages','TeamBuilderModule','RoamingCalendarModule'].map(k=>k+':'+!!window[k]).join('\n')+'</pre>'); for (const k of Object.keys(window.GuideModules||{})){try{window.GuideModules[k].render(document.getElementById('content'));document.body.insertAdjacentHTML('beforeend','<pre>render '+k+' OK</pre>')}catch(e){document.body.insertAdjacentHTML('beforeend','<pre>render '+k+' ERR '+e+'</pre>')}} </script>

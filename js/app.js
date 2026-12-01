@@ -8,7 +8,37 @@ const themes={
 function setActiveNav(page){
  document.querySelectorAll('.nav-link').forEach(button=>button.classList.toggle('active',button.dataset.page===page));
 }
-function showPage(page){
+const guideScriptMap={
+ 'geld-verdienen':['geldVerdienen','modules/geld-verdienen.js'],
+ 'boss-fights':['bossFights','modules/boss-fights.js'],
+ 'arena-rerun':['arenaRerun','modules/arena-rerun.js'],
+ 'normale-raids':['normaleRaids','modules/normale-raids.js'],
+ 'event-raids':['eventRaids','modules/event-raids.js']
+};
+function loadScriptOnce(src){
+ return new Promise((resolve,reject)=>{
+  const existing=[...document.scripts].find(s=>s.dataset.wikiModule===src);
+  if(existing){if(existing.dataset.loaded==='true'){resolve();return;}existing.addEventListener('load',resolve,{once:true});existing.addEventListener('error',()=>reject(new Error('Modul konnte nicht geladen werden: '+src)),{once:true});return;}
+  const script=document.createElement('script');script.src=new URL(src,document.baseURI).href;script.dataset.wikiModule=src;
+  script.onload=()=>{script.dataset.loaded='true';resolve();};script.onerror=()=>reject(new Error('Modul konnte nicht geladen werden: '+src));document.body.appendChild(script);
+ });
+}
+async function renderGuide(page){
+ const entry=guideScriptMap[page];
+ if(!entry) return false;
+ const [key,src]=entry; const root=document.getElementById('content');
+ try{
+  if(!window.GuideModules||!window.GuideModules[key]||typeof window.GuideModules[key].render!=='function') await loadScriptOnce(src);
+  const guide=window.GuideModules&&window.GuideModules[key];
+  if(!guide||typeof guide.render!=='function') throw new Error('Das Guide-Modul wurde geladen, stellt aber keine render-Funktion bereit.');
+  guide.render(root); return true;
+ }catch(error){
+  console.error('Guide konnte nicht geöffnet werden:',page,error);
+  root.innerHTML='<div class="eyebrow">Guides</div><h1 class="page-title">Seite konnte nicht geladen werden</h1><p class="page-intro">Der Inhalt konnte nicht geladen werden. Bitte lade die Seite neu.</p><section class="notice">'+String(error.message||error)+'</section>';
+  return true;
+ }
+}
+async function showPage(page){
  setActiveNav(page);
  const specialPokedexPages={
   'schwarm-pokemon':{title:'Schwarm-Pokémon',key:'swarm',description:'Pokémon, die als Schwarm auftreten.'},
@@ -26,16 +56,8 @@ function showPage(page){
   window.ItemdexModule.render(document.getElementById('content'));
  }else if(page==='beerendex'){
   window.BeerendexModule.render(document.getElementById('content'));
- }else if(page==='geld-verdienen'){
-  window.GuideModules.geldVerdienen.render(document.getElementById('content'));
- }else if(page==='boss-fights'){
-  window.GuideModules.bossFights.render(document.getElementById('content'));
- }else if(page==='arena-rerun'){
-  window.GuideModules.arenaRerun.render(document.getElementById('content'));
- }else if(page==='normale-raids'){
-  window.GuideModules.normaleRaids.render(document.getElementById('content'));
- }else if(page==='event-raids'){
-  window.GuideModules.eventRaids.render(document.getElementById('content'));
+ }else if(guideScriptMap[page]){
+  await renderGuide(page);
  }else if(page==='teambuilder'){
   window.TeamBuilderModule.render(document.getElementById('content'));
  }else if(page==='roaming-calendar'){
@@ -50,7 +72,7 @@ function showPokemon(id,returnPage='pokedex'){
  window.PokedexModule.renderDetail(document.getElementById('content'),id,()=>showPage(returnPage),nextId=>showPokemon(nextId,returnPage));
 }
 window.openPokemonFromRegion=(id,region)=>showPokemon(id,region);
-document.querySelectorAll('.nav-link, .nav-group-toggle').forEach(button=>button.addEventListener('click',()=>{if(button.dataset.groupToggle){const target=document.getElementById(button.dataset.groupToggle);const open=button.getAttribute('aria-expanded')!=='true';button.setAttribute('aria-expanded',String(open));target.classList.toggle('collapsed',!open);return;}if(button.dataset.toggle){const target=document.getElementById(button.dataset.toggle);const open=button.getAttribute('aria-expanded')!=='true';button.setAttribute('aria-expanded',String(open));target.classList.toggle('collapsed',!open);return;}if(button.dataset.page)showPage(button.dataset.page);}));
+document.querySelectorAll('.nav-link, .nav-group-toggle').forEach(button=>button.addEventListener('click',()=>{if(button.dataset.groupToggle){const target=document.getElementById(button.dataset.groupToggle);const open=button.getAttribute('aria-expanded')!=='true';button.setAttribute('aria-expanded',String(open));target.classList.toggle('collapsed',!open);return;}if(button.dataset.toggle){const target=document.getElementById(button.dataset.toggle);const open=button.getAttribute('aria-expanded')!=='true';button.setAttribute('aria-expanded',String(open));target.classList.toggle('collapsed',!open);return;}if(button.dataset.page)showPage(button.dataset.page).catch(error=>{console.error(error);document.getElementById('content').innerHTML='<section class="notice">Diese Seite konnte nicht geöffnet werden. Bitte lade das Wiki neu.</section>';});}));
 showPage('erklaerung');
 
 document.addEventListener("DOMContentLoaded", async () => {
