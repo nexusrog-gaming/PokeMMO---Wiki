@@ -1,0 +1,28 @@
+{
+  "name": "pokemmo-wiki",
+  "version": "1.0.8",
+  "description": "PokeMMO Wiki Desktop App",
+  "author": "Nexusrog",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --windows"
+  },
+  "build": {
+    "appId": "com.nexusrog.pokemmo.wiki",
+    "productName": "PokeMMO Wiki",
+    "files": [
+      "**/*"
+    ],
+    "win": {
+      "target": "nsis"
+    }
+  },
+  "dependencies": {
+    "node-fetch": "^2.7.0"
+  },
+  "devDependencies": {
+    "electron": "32.0.0",
+    "electron-builder": "^26.18.0"
+  }
+}

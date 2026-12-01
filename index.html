@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PokeMMO Community-Wiki</title>
+<link rel="stylesheet" href="css/wiki.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">P</div>
+      <div><h1>PokeMMO Community-Wiki</h1><p>Dein Nachschlagewerk für die Community</p></div>
+    </div>
+<div style="display: flex; align-items: center; gap: 15px; flex-shrink: 0;">
+    
+    <!-- YouTube & Twitch Symbole links neben der Farbauswahl -->
+    <div class="social-links" style="display: flex; align-items: center; gap: 12px;">
+        <!-- YouTube -->
+        <a href="https://youtube.com/@nexusrog" target="_blank" rel="noopener noreferrer" title="NexusRoG auf YouTube" style="display: flex; transition: transform 0.15s;" onmouseover="this.style.transform='scale(1.12)'" onmouseout="this.style.transform='scale(1)'">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="#ef4444" xmlns="http://w3.org">
+                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+            </svg>
+        </a>
+        
+        <!-- Discord -->
+        <a href="https://discord.gg/vg2F8xV7MW" target="_blank" rel="noopener noreferrer" title="PokeMMO Community auf Discord" aria-label="PokeMMO Community auf Discord" style="display: flex; transition: transform 0.15s;" onmouseover="this.style.transform='scale(1.12)'" onmouseout="this.style.transform='scale(1)'">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="#5865F2" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M19.73 5.33A19.8 19.8 0 0 0 14.86 3.8l-.6 1.22a18.2 18.2 0 0 0-4.52 0L9.14 3.8a19.7 19.7 0 0 0-4.87 1.53C1.19 9.87.36 14.31.78 18.69a19.9 19.9 0 0 0 5.97 3.02l1.28-2.08a12.8 12.8 0 0 1-2.02-.98l.5-.39c3.9 1.82 8.13 1.82 11.98 0l.51.39c-.65.39-1.33.72-2.03.98l1.28 2.08a19.8 19.8 0 0 0 5.97-3.02c.5-5.08-.86-9.48-4.49-13.36ZM8.55 15.4c-1.17 0-2.13-1.07-2.13-2.38s.94-2.38 2.13-2.38 2.15 1.08 2.13 2.38c0 1.31-.94 2.38-2.13 2.38Zm6.9 0c-1.17 0-2.13-1.07-2.13-2.38s.94-2.38 2.13-2.38 2.15 1.08 2.13 2.38c0 1.31-.93 2.38-2.13 2.38Z"/>
+            </svg>
+        </a>
+
+        <!-- Twitch -->
+        <a href="https://twitch.tv/nexusrogtv" target="_blank" rel="noopener noreferrer" title="NexusRoG auf Twitch" style="display: flex; transition: transform 0.15s;" onmouseover="this.style.transform='scale(1.12)'" onmouseout="this.style.transform='scale(1)'">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="#a855f7" xmlns="http://w3.org">
+                <path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.43l-3 3v-3H6.857V1.714h13.714Z"/>
+            </svg>
+        </a>
+    </div>
+
+    <div class="theme-picker" aria-label="Farbauswahl">
+      <span class="theme-label">Designfarbe</span>
+      <div class="theme-swatches">
+        <button class="theme-swatch" style="background:#ef4444" data-theme="red" aria-label="Rot" title="Rot" aria-pressed="true"></button>
+        <button class="theme-swatch" style="background:#38bdf8" data-theme="blue" aria-label="Hellblau" title="Hellblau" aria-pressed="false"></button>
+        <button class="theme-swatch" style="background:#a78bfa" data-theme="purple" aria-label="Lila" title="Lila" aria-pressed="false"></button>
+        <button class="theme-swatch" style="background:#facc15" data-theme="yellow" aria-label="Gelb" title="Gelb" aria-pressed="false"></button>
+      </div>
+    </div>
+  </header>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Wiki-Kategorien">
+      <div class="nav-group">
+        <button class="nav-caption nav-group-toggle" type="button" data-group-toggle="nav-pokemmo" aria-expanded="false">PokeMMO <span class="nav-chevron">⌄</span></button>
+        <div class="nav-group-items collapsed" id="nav-pokemmo">
+          <button class="nav-link" data-page="erklaerung"><span class="nav-icon">ⓘ</span>Erklärung</button>
+          <button class="nav-link" data-page="was-braucht-man"><span class="nav-icon">✓</span>Was braucht man?</button>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button class="nav-caption nav-group-toggle" type="button" data-group-toggle="nav-regionen" aria-expanded="false">Regionen <span class="nav-chevron">⌄</span></button>
+        <div class="nav-group-items collapsed" id="nav-regionen">
+          <button class="nav-link" data-page="kanto"><span class="nav-icon">◈</span>Kanto</button>
+          <button class="nav-link" data-page="johto"><span class="nav-icon">◈</span>Johto</button>
+          <button class="nav-link" data-page="hoenn"><span class="nav-icon">◈</span>Hoenn</button>
+          <button class="nav-link" data-page="sinnoh"><span class="nav-icon">◈</span>Sinnoh</button>
+          <button class="nav-link" data-page="einall"><span class="nav-icon">◈</span>Einall</button>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button class="nav-caption nav-group-toggle" type="button" data-group-toggle="nav-pokedex" aria-expanded="false">Pokédex <span class="nav-chevron">⌄</span></button>
+        <div class="nav-group-items collapsed" id="nav-pokedex">
+          <button class="nav-link" data-page="pokedex"><span class="nav-icon">▦</span>Pokédex</button>
+          <div class="nav-subgroup">
+            <button class="nav-link sub" data-page="schwarm-pokemon">Schwarm-Pokémon</button>
+            <button class="nav-link sub" data-page="alpha-pokemon">Alpha-Pokémon</button>
+            <button class="nav-link sub" data-page="pheno-pokemon">Pheno-Pokémon</button>
+            <button class="nav-link sub" data-page="shiny-pokemon">Shiny-Pokémon</button>
+          </div>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button class="nav-caption nav-group-toggle" type="button" data-group-toggle="nav-items" aria-expanded="false">Items <span class="nav-chevron">⌄</span></button>
+        <div class="nav-group-items collapsed" id="nav-items">
+          <button class="nav-link" data-page="itemdex"><span class="nav-icon">▣</span>Itemdex</button>
+          <button class="nav-link" data-page="beerendex"><span class="nav-icon">🍓</span>Beerendex</button>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button class="nav-caption nav-group-toggle" type="button" data-group-toggle="nav-zucht" aria-expanded="false">Zucht <span class="nav-chevron">⌄</span></button>
+        <div class="nav-group-items collapsed" id="nav-zucht">
+          <button class="nav-link" data-page="zucht-erklaert"><span class="nav-icon">♧</span>Zucht erklärt</button>
+          <button class="nav-link" data-page="zucht-eingruppen"><span class="nav-icon">◈</span>Zucht – Ei-Gruppen</button>
+          <button class="nav-link" data-page="zucht-rechner"><span class="nav-icon">▦</span>Zucht-Rechner</button>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button class="nav-caption nav-group-toggle" type="button" data-group-toggle="nav-kalender" aria-expanded="false">Kalender <span class="nav-chevron">⌄</span></button>
+        <div class="nav-group-items collapsed" id="nav-kalender">
+          <button class="nav-link" data-page="roaming-calendar"><span class="nav-icon">▦</span>Roaming-Kalender</button>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button class="nav-caption nav-group-toggle" type="button" data-group-toggle="nav-guides" aria-expanded="false">Guides <span class="nav-chevron">⌄</span></button>
+        <div class="nav-group-items collapsed" id="nav-guides">
+          <button class="nav-link" data-page="ev-training"><span class="nav-icon">↗</span>EV-Training</button>
+          <button class="nav-link" data-page="geld-verdienen"><span class="nav-icon">＄</span>Geld verdienen</button>
+          <button class="nav-link" data-page="boss-fights"><span class="nav-icon">★</span>Boss-Fights</button>
+          <button class="nav-link" data-page="arena-rerun"><span class="nav-icon">♜</span>Arena-Rerun</button>
+          <button class="nav-link" data-page="raids" data-toggle="guides-raids" aria-expanded="false"><span class="nav-icon">⚔</span>Raids <span class="nav-chevron">⌄</span></button>
+          <div class="nav-subgroup collapsed" id="guides-raids">
+            <button class="nav-link sub" data-page="normale-raids">Normale Raids</button>
+            <button class="nav-link sub" data-page="event-raids">Event-Raids</button>
+          </div>
+          <button class="nav-link" data-page="wesen-guide"><span class="nav-icon">◉</span>Wesen-Guide</button>
+          <button class="nav-link" data-page="teambuilder"><span class="nav-icon">⚔</span>Teambuilder</button>
+        </div>
+      </div>
+    </aside>
+    <main class="content" id="content" tabindex="-1"></main>
+  </div>
+</div>
+<script src="pokedex.js"></script>
+<script src="modules/pokefundorte.js"></script>
+<script src="modules/pokeattacken.js"></script>
+<script src="modules/pokedex.js"></script>
+<script src="modules/itemdex.js"></script>
+<script src="modules/beerendex.js"></script>
+<script src="modules/schwarm-pokemon-daten.js"></script>
+<script src="modules/schwarm-pokemon.js"></script>
+<script src="modules/alpha-pokemon.js"></script>
+<script src="modules/pheno-pokemon.js"></script>
+<script src="modules/shiny-pokemon.js"></script>
+<script src="modules/regions.js"></script>
+<script src="modules/kanto.js"></script>
+<script src="modules/kanto-story.js"></script>
+<script src="modules/johto.js"></script>
+<script src="modules/hoenn.js"></script>
+<script src="modules/sinnoh.js"></script>
+<script src="modules/einall.js"></script>
+<script src="modules/_helpers.js"></script>
+<script src="modules/geld-verdienen.js"></script>
+<script src="modules/boss-fights.js"></script>
+<script src="modules/arena-rerun.js"></script>
+<script src="modules/normale-raids.js"></script>
+<script src="modules/event-raids.js"></script>
+<script src="modules/pages.js"></script>
+<script src="modules/teambuilder.js"></script>
+<script src="modules/roaming-calendar.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
