@@ -697031,6 +697031,11 @@ const pokedexDaten = {
         "type": "Attacken-Lehrer"
       },
       {
+        "id": 323,
+        "name": "Fontränen",
+        "type": "EI"
+      },
+      {
         "id": 335,
         "name": "Rückentzug",
         "type": "Attacken-Lehrer"
