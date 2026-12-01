@@ -1,5 +1,7 @@
 (function(){
-const H=window.GuideModules.helpers, esc=H.esc;
+window.GuideModules = window.GuideModules || {};
+const esc = value => String(value == null ? "" : value).replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;", "'":"&#39;"}[char]));
+const shell = (title, intro, body) => '<div class="eyebrow">Guides</div><h1 class="page-title">' + esc(title) + '</h1><p class="page-intro">' + esc(intro) + '</p>' + body + '<div class="footer">PokeMMO Community-Wiki · Guides</div>';
 const sprite=id=>`<img src="sprites/${String(id).padStart(3,"0")}.gif" alt="" loading="lazy" onerror="this.style.display='none'">`;
 const halloween=[
 ["Voltula",596,3,"Vertania-Wald · Kanto","Route 119 · Hoenn"],
@@ -21,7 +23,7 @@ const body=`<section class="hero"><h2>Event-Raids sind zeitlich begrenzt</h2><p>
 <ul><li>Garados ist vierfach schwach gegen Elektro und einfach schwach gegen Gestein.</li><li>Stein-Attacken können vor der Anpassungsphase effektiv sein; die genaue Teamstrategie muss die Phasen berücksichtigen.</li><li>Verhöhner und Drachentanz können den Kampf stark beeinflussen. Support und Zugreihenfolge vorher abstimmen.</li></ul></div>
 <h2>Event-Checkliste</h2><ul><li>Offizielle Event-Ankündigung auf Start, Ende und Einlösefrist prüfen.</li><li>Alle erforderlichen Raid-Dens in den Regionen ablaufen.</li><li>Boss, Sternestufe und Phasenmechanik nicht mit Story- oder regulären Raid-Varianten verwechseln.</li><li>Belohnungen rechtzeitig einlösen; Event-Währung kann nach Event-Ende eine kürzere Einlösefrist haben.</li></ul>
 <p class="notice">Event-Fundorte und Belohnungen können sich ändern. Die sieben Halloween-Bosse und die genannten Fristen beziehen sich auf das Halloween-Event 2026.</p>`;
-root.innerHTML=H.shell("Event-Raids","Saisonale Raid-Inhalte, aktuelle Event-Fristen und historische Sonder-Raids.",body);
+root.innerHTML=shell("Event-Raids","Saisonale Raid-Inhalte, aktuelle Event-Fristen und historische Sonder-Raids.",body);
 }
 window.GuideModules.eventRaids={render};
 })();

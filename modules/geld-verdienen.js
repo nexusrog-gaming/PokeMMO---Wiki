@@ -1,6 +1,7 @@
 (function(){
-const H=window.GuideModules.helpers;
-const esc=H.esc;
+window.GuideModules = window.GuideModules || {};
+const esc = value => String(value == null ? "" : value).replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;", "'":"&#39;"}[char]));
+const shell = (title, intro, body) => '<div class="eyebrow">Guides</div><h1 class="page-title">' + esc(title) + '</h1><p class="page-intro">' + esc(intro) + '</p>' + body + '<div class="footer">PokeMMO Community-Wiki · Guides</div>';
 const card=(n,t,d)=>`<article class="info-card"><div class="big">${n}</div><h3>${esc(t)}</h3><p>${d}</p></article>`;
 function render(root){
 const methods=[
@@ -21,7 +22,7 @@ const body=`<section class="hero"><h2>Von einfachen Methoden bis zum Marktgesch�
 <h2>Effizienz verbessern</h2>
 <ul><li>Vor einem Run Team, Attacken-PP und Heilitems vollständig vorbereiten.</li><li>Ein Münzamulett oder andere Geldboni nur dann einsetzen, wenn die jeweiligen Bedingungen erfüllt sind; Boni und Stapelregeln im Spiel prüfen.</li><li>Bei Beeren, Zucht und GTL immer mit aktuellen Preisen rechnen. Community-Ertragszahlen sind keine Garantie.</li><li>Seit dem Update vom 29. Juli 2026 wurden unter anderem Mitnahme-Fundtabellen in Johto und Sinnoh angepasst. Ältere Listen können veraltet sein.</li></ul>
 <p class="notice">Es werden bewusst keine festen Yen-pro-Stunde-Versprechen genannt: Marktpreise, Kampfbelohnungen, Eventregeln und Updates können die Ergebnisse verändern.</p>`;
-root.innerHTML=H.shell("Geld verdienen","Praktische Methoden für PokéYen – vom einfachen Einstieg bis zu fortgeschrittenen Aktivitäten.",body);
+root.innerHTML=shell("Geld verdienen","Praktische Methoden für PokéYen – vom einfachen Einstieg bis zu fortgeschrittenen Aktivitäten.",body);
 }
 window.GuideModules.geldVerdienen={render};
 })();

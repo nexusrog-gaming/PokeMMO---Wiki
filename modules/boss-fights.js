@@ -1,5 +1,7 @@
 (function(){
-const H=window.GuideModules.helpers, esc=H.esc;
+window.GuideModules = window.GuideModules || {};
+const esc = value => String(value == null ? "" : value).replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;", "'":"&#39;"}[char]));
+const shell = (title, intro, body) => '<div class="eyebrow">Guides</div><h1 class="page-title">' + esc(title) + '</h1><p class="page-intro">' + esc(intro) + '</p>' + body + '<div class="footer">PokeMMO Community-Wiki · Guides</div>';
 const sprite=id=>`<img src="sprites/${String(id).padStart(3,"0")}.gif" alt="" loading="lazy" onerror="this.style.display='none'">`;
 const bossData=[
 {id:130,name:"Garados",tag:"Rotes Garados · See des Zorns",intro:"Das rote Garados am See des Zorns ist zunächst eine Story-Begegnung in Johto. Davon zu unterscheiden ist das zeitlich begrenzte 4-Sterne-Garados-Raid aus dem Lunar-New-Year-Event 2025.",strategy:["Elektro-Attacken sind gegen Garados vierfach effektiv; sichere Elektro-Angreifer sind daher besonders wertvoll.","Achte auf Wasser- und Flug-Attacken sowie mögliche Setup-Züge. Ein schneller Knock-out ist nicht immer möglich.","Wenn du das Event-Raid meinst, beachte dessen eigene Phasenmechaniken und nicht die Story-Begegnung."],status:"Story-Begegnung und historisches Event-Raid sind zwei verschiedene Inhalte."},
@@ -13,7 +15,7 @@ const body=`<section class="hero"><h2>Bosskämpfe richtig einordnen</h2><p>Bei B
 <p>Das rote Garados am See des Zorns ist nicht dasselbe wie das 4-Sterne-Garados aus dem Lunar-New-Year-Event 2025. Beim Event-Raid wurden unter anderem Hochmut (Moxie), Verhöhner, Drachentanz und eine Anpassungsphase beschrieben. Diese Werte gehören ausschließlich zu dieser Event-Variante und dürfen nicht auf das Story-Garados übertragen werden.</p>
 <h2>Allgemeine Boss-Checkliste</h2><ul><li>Begegnung und Schwierigkeitsstufe im Spiel prüfen.</li><li>Typen, Fähigkeiten und mögliche Phasenmechaniken berücksichtigen.</li><li>Teamrollen verteilen: Schadensquelle, defensive Antwort und Unterstützung.</li><li>Heilitems, Statusheilung und genügend AP/PP einplanen.</li><li>Nach einem Update alte Community-Movesets erneut überprüfen.</li></ul>
 <p class="notice">Konkrete Level, Fähigkeiten, Attacken und Belohnungen werden nur genannt, wenn sie für genau diese PokeMMO-Begegnung belastbar bestätigt sind.</p>`;
-root.innerHTML=H.shell("Boss-Fights","Vorbereitung und Einordnung besonderer Boss-Begegnungen in PokeMMO.",body);
+root.innerHTML=shell("Boss-Fights","Vorbereitung und Einordnung besonderer Boss-Begegnungen in PokeMMO.",body);
 }
 window.GuideModules.bossFights={render};
 })();

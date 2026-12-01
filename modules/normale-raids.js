@@ -1,5 +1,7 @@
 (function(){
-const H=window.GuideModules.helpers, esc=H.esc;
+window.GuideModules = window.GuideModules || {};
+const esc = value => String(value == null ? "" : value).replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;", "'":"&#39;"}[char]));
+const shell = (title, intro, body) => '<div class="eyebrow">Guides</div><h1 class="page-title">' + esc(title) + '</h1><p class="page-intro">' + esc(intro) + '</p>' + body + '<div class="footer">PokeMMO Community-Wiki · Guides</div>';
 const sprite=id=>`<img src="sprites/${String(id).padStart(3,"0")}.gif" alt="" loading="lazy" onerror="this.style.display='none'">`;
 const raids=[
 {n:"Heatran",id:485,stars:"5 Sterne",where:"Mont Abrupt · Sinnoh",req:"OT-Pokédex vollständig und vier selbst gefangene OT-Pokémon im Team (Voraussetzung vor Ort prüfen).",reward:"Heatran und Magmasteine; Community-Guides nennen 30 Magmasteine.",mechanics:["Bei ungefähr 80 % KP: Tarnsteine.","Bei ungefähr 65 % KP: Brüller und erzwungene Wechsel.","Bei ungefähr 50 % KP: Verteidigungssteigerung.","Bei ungefähr 40 % KP: Anpassung, wodurch Boden-Attacken deutlich weniger geeignet werden."],plan:"Boden- und Wasser-Schaden früh nutzen, bevor die Anpassung greift. Tarnsteine und erzwungene Wechsel einkalkulieren; ein defensiver Support und Heiloptionen helfen."},
@@ -16,7 +18,7 @@ const body=`<section class="hero"><h2>Wie normale Raids funktionieren</h2><p>Leg
 <div class="info-grid">${raids.map(r=>`<article class="info-card raid-card"><div class="pokemon-head">${sprite(r.id)}<div><h3>${esc(r.n)}</h3><p class="muted">${esc(r.stars)} · ${esc(r.where)}</p></div></div><p><strong>Zugang:</strong> ${esc(r.req)}</p><p><strong>Belohnung:</strong> ${esc(r.reward)}</p><h4>Mechaniken</h4><ul>${r.mechanics.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><p><strong>Strategie:</strong> ${esc(r.plan)}</p></article>`).join("")}</div>
 <h2>Checkliste vor dem Raid</h2><ul><li>Vier Spieler und die Teamregeln kontrollieren: keine doppelte Evolutionslinie und keine doppelten getragenen Items.</li><li>Boss-Phasen, Begleiter und mögliche Statusattacken vorher absprechen.</li><li>Attacken-PP, Heilitems und Support-Rollen vorbereiten.</li><li>Verfügbarkeit, Zugangsvoraussetzungen, Belohnungen und Wiederholungs-Cooldown im Spiel prüfen.</li></ul>
 <p class="notice">Phasen-Schwellen sind Näherungswerte aus Community-Strategien. PokeMMO kann Werte, Zugang und Belohnungen mit Updates ändern; prüfe sie vor dem Raid erneut.</p>`;
-root.innerHTML=H.shell("Normale Raids","Kooperative legendäre Raid-Kämpfe mit Teamregeln, Bossphasen und Strategien.",body);
+root.innerHTML=shell("Normale Raids","Kooperative legendäre Raid-Kämpfe mit Teamregeln, Bossphasen und Strategien.",body);
 }
 window.GuideModules.normaleRaids={render};
 })();

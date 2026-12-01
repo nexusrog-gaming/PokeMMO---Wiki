@@ -1,0 +1,26 @@
+POKEMMO-WIKI AUF GITHUB PAGES VERÖFFENTLICHEN
+
+1. Diese ZIP-Datei auf deinem PC entpacken.
+2. Auf https://github.com anmelden.
+3. Oben rechts auf + und dann auf New repository klicken.
+4. Repository-Name: PokeMMO-Wiki
+5. Public auswählen und Create repository anklicken.
+6. Im neuen Repository auf Add file > Upload files klicken.
+7. Alle Inhalte aus diesem entpackten Ordner markieren und in das Upload-Feld ziehen.
+   Wichtig: index.html muss danach direkt auf der obersten Ebene des Repositorys liegen.
+   Nicht den ZIP-Ordner selbst und nicht eine weitere übergeordnete Ordner-Ebene hochladen.
+8. Unten auf Commit changes klicken.
+9. Settings > Pages öffnen.
+10. Bei Build and deployment: Deploy from a branch auswählen.
+11. Branch main und Ordner /(root) auswählen, danach Save.
+12. Nach dem Veröffentlichen zeigt GitHub dort die Website-Adresse an.
+
+HINWEISE
+- Die vorhandenen relativen Bildpfade wurden nicht geändert.
+- In der bereitgestellten Projekt-ZIP sind die Bildordner leer. Die dazugehörigen Bilddateien
+  (z. B. Pokémon-GIFs, Typ-Symbole, Karten und Item-Symbole) müssen zusätzlich in den
+  jeweils vorgesehenen Ordnern hochgeladen werden, damit sie online angezeigt werden.
+- Die HTML-/JavaScript-Seite ist grundsätzlich für einen normalen Browser vorbereitet;
+  Electron-spezifische Funktionen sind optional abgesichert.
+- Die Desktop-App-Dateien bleiben im Projekt enthalten. GitHub Pages veröffentlicht
+  die Website, nicht die Windows-EXE.
